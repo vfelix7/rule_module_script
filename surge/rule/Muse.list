@@ -1,0 +1,8 @@
+# Muse
+# Domains observed from Muse app requests in Surge (2026-12-27):
+# hatch-api.meta.ai, hatch.metaaivm.com, graph.facebook.com
+# graph.facebook.com is shared Meta infrastructure.
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN,graph.facebook.com
