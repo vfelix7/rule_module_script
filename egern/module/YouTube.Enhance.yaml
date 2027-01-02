@@ -1,0 +1,47 @@
+name: Youtube (Music) Enhance
+description: 适用于 Youtube & Youtube Music（由 Maasea/sgmodule 的 Surge 版转换）
+author: Maasea[https://github.com/Maasea]
+homepage: https://github.com/Maasea/sgmodule
+compat_arguments:
+  屏蔽上传按钮: "true"
+  屏蔽选段按钮: "true"
+  屏蔽Shorts按钮: "false"
+  字幕翻译语言: "off"
+  启用调试模式: "false"
+compat_arguments_desc: |
+  - 屏蔽参数：[true, false]
+  - 翻译参数：[语言代码, off]
+
+  1. 语言代码遵循 Google Translate Languages Codes, 当填入 off 时关闭翻译
+  2. 开启调试模式用于输出更多日志
+scriptings:
+  - http_response:
+      name: youtube.response
+      match: ^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$
+      script_url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js
+      env:
+        _compat.$argument: '{"captionLang":"{{{字幕翻译语言}}}","blockUpload":{{{屏蔽上传按钮}}},"blockImmersive":{{{屏蔽选段按钮}}},"blockShorts":{{{屏蔽Shorts按钮}}},"debug":{{{启用调试模式}}}}'
+      body_required: true
+      binary_body: true
+      max_size: 10485760
+  - http_request:
+      name: youtube.request.init
+      match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*
+      script_url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+      env:
+        _compat.$argument: '{"captionLang":"{{{字幕翻译语言}}}"}'
+      body_required: true
+      binary_body: true
+      max_size: 10485760
+  - http_request:
+      name: youtube.request.log_event
+      match: ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event
+      script_url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+      body_required: true
+      binary_body: true
+      max_size: 10485760
+mitm:
+  hostnames:
+    includes:
+      - "*.googlevideo.com"
+      - youtubei.googleapis.com
